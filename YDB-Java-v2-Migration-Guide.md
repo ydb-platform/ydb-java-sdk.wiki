@@ -4,8 +4,8 @@ This guide contains summary of changes and a set of instructions to apply the to
 
 ## New structure of SDK modules
 * https://github.com/ydb-platform/ydb-java-sdk - Main SDK repository
-* https://github.com/ydb-platform/ydb-java-examples - Examples and demo apps 
-* https://github.com/ydb-platform/ydb-java-yc - Authentication provider to connect to [Managed YDB](https://cloud.yandex.ru/services/ydb) instances in Yandex Cloud 
+* https://github.com/ydb-platform/ydb-java-examples - Examples and demo apps
+* https://github.com/ydb-platform/ydb-java-yc - Authentication provider to connect to [Managed YDB](https://cloud.yandex.ru/services/ydb) instances in Yandex Cloud
 
 ####  Usage in maven projects
 <table>
@@ -38,25 +38,25 @@ This guide contains summary of changes and a set of instructions to apply the to
 
 </td>
 <td>
-    
+
 ```xml
 <!-- YDB Java SDK v2 -->
 <dependency>
    <groupId>tech.ydb</groupId>
    <artifactId>ydb-sdk-core</artifactId>
-   <version>2.0.0</version>
+   <version>2.0.1</version>
 </dependency>
 <dependency>
    <groupId>tech.ydb</groupId>
    <artifactId>ydb-sdk-table</artifactId>
-   <version>2.0.0</version>
+   <version>2.0.1</version>
 </dependency>
 
 <!-- If you want to use Yandex Cloud authentication provider -->
 <dependency>
    <groupId>tech.ydb.auth</groupId>
    <artifactId>yc-auth-provider</artifactId>
-   <version>2.0.0</version>
+   <version>2.0.1</version>
 </dependency>
 ```
 </td>
@@ -68,7 +68,7 @@ This guide contains summary of changes and a set of instructions to apply the to
 As part of the migration, you can simply run the autocorrect script (be careful if you are using package `com.yandex.ydb` for your own classes)<br>
 
 `$ find . -type f \( -name '*.java' -or -name '*.xml' -or -name '*.proto' \) -exec sed -i 's#com.yandex.ydb#tech.ydb#g' {} + ;`
-  
+
 #### 2. SDK initialization has been changed
 * The `RpcTransport` class has been removed, use `GrpcTransport` instead
 * The `GrpcTableRpc` class has been removed, no longer needed
@@ -103,7 +103,7 @@ TableClient tableClient = TableClient
 ...
 
 tableClient.close();
-// We must close transport because table 
+// We must close transport because table
 // client uses it but doesn't own it
 transport.close();
 ```
@@ -113,7 +113,7 @@ transport.close();
 
 #### 3. Client-side query cache has been removed, server-side query cache is enabled by default
 * The `TableClient.Builder::queryCacheSize(int size)` method has been removed, just remove all its calls
-* Similarly, method `invalidateQueryCache()` has been removed from %%Session%% 
+* Similarly, method `invalidateQueryCache()` has been removed from %%Session%%
 * In turn, in the `ExecuteDataQuerySettings` class, caching on the server is enabled by default, and there is no need for the `enableQueryCache()` method. If you still need to disable caching, you can use the `disableQueryCache()` method
 
 #### 4. Session pool is now required when using `TableClient`
@@ -128,7 +128,7 @@ transport.close();
 * The `Status.expect(String)` method has been renamed to `Status.expectSuccess(String)`
 * The `UnexpectedResultException` exception instead of storing the code of operation and the `issue` list - now contains `status`. Accordingly, instead of the methods `getStatusCode()` and `getIssues()` you should use `getStatus().getCode()` and `getStatus().getIssues()`
 * Similarly, in `Result`, the methods `getCode()` and `toStatus()` have been replaced with the method `getStatus()`, and the method `expect(String)` has been replaced with the method `getValue()`
-* The `Result` class hasn't method `cast()` anymore. You can use the `map(null)` method to cast one _error_ result to another. 
+* The `Result` class hasn't method `cast()` anymore. You can use the `map(null)` method to cast one _error_ result to another.
 
 #### 6. YDB types and values have been updated
 * Some types have been renamed:  `String` -> `Bytes`, `Utf8` -> `Text`, `Float32` -> `Float`, `Float64` -> `Double`
